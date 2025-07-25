@@ -10,5 +10,6 @@
     "titleBar.activeBackground": "#0e2b74",
     "titleBar.inactiveBackground": "#0e2b74CC"
     // "titleBar.inactiveBackground": "#e5ede7CC"
-  }
+  },
+  "editor.tabSize": 4
 }
