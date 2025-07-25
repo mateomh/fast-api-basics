@@ -1,0 +1,14 @@
+{
+  // "python.analysis.extraPaths": [
+  //   "./adv_oop",
+  //   "./adv_oop"
+  // ],
+  "workbench.colorCustomizations": {
+    "titleBar.activeForeground": "#e5ede7",
+    "titleBar.inactiveForeground": "#e5ede7CC",
+    // "titleBar.inactiveForeground": "#0e2b74CC",
+    "titleBar.activeBackground": "#0e2b74",
+    "titleBar.inactiveBackground": "#0e2b74CC"
+    // "titleBar.inactiveBackground": "#e5ede7CC"
+  }
+}
