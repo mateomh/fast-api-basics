@@ -28,11 +28,20 @@ async def get_one_book(book_title: str):
     return {"error": "book not found"}
 
 # * Query parameters
+# @app.get('/books/')
+# async def get_some_books(category: str, author: str):
+#     books = []
+#     for book in BOOKS:
+#         if book['category'].casefold() == category.casefold() or book['author'].casefold() == author.casefold():
+#             books.append(book)
+    
+#     return books
+
 @app.get('/books/')
-async def get_some_books(category: str):
+async def get_some_books(author: str):
     books = []
     for book in BOOKS:
-        if book['category'].casefold() == category.casefold():
+        if book['author'].casefold() == author.casefold():
             books.append(book)
     
     return books
