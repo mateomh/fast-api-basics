@@ -43,3 +43,9 @@ async def create_new_book(new_book=Body()):
     BOOKS.append(new_book)
 
 
+@app.put('/books')
+async def update_books(updated_book=Body()):
+    for book in BOOKS:
+        if book['title'].casefold() == updated_book['title'].casefold():
+            book = updated_book
+
