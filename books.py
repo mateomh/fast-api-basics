@@ -49,3 +49,11 @@ async def update_books(updated_book=Body()):
         if book['title'].casefold() == updated_book['title'].casefold():
             book = updated_book
 
+
+@app.delete('/books/{book_title}')
+async def delete_book(book_title: str):
+    for i in range(len(BOOKS)):
+        if BOOKS[i]['title'].casefold() == book_title.casefold():
+            BOOKS.pop(i)
+            break
+
