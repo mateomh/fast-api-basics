@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import Body, FastAPI
 
 BOOKS = [
     {"title": "Title 1", "author": "Author 1", "category": "Science"},
@@ -36,3 +36,10 @@ async def get_some_books(category: str):
             books.append(book)
     
     return books
+
+
+@app.post('/books')
+async def create_new_book(new_book=Body()):
+    BOOKS.append(new_book)
+
+
