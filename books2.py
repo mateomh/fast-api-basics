@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Body
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, Optional
 
 app = FastAPI()
 
@@ -21,10 +21,22 @@ class Book:
 
 
 class BookRequest(BaseModel):
+    id: Optional[int] = Field(description='ID not needed on create', default=None)
     title: str = Field(min_length=3)
     author: str = Field(min_length=3)
     description: str = Field(max_length=100)
     rating: int = Field(gt=0, lt=6)
+
+    model_config = {
+        "json_schema_extra": {
+            "example": {
+                "title": "Test Book",
+                "author": "Author 1",
+                "description": "Description of the book",
+                "rating": 5
+            }
+        }
+    }
 
 
 BOOKS = [
