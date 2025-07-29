@@ -1,5 +1,5 @@
 from fastapi import Body, FastAPI
-
+from typing import Any, Dict, Optional
 BOOKS = [
     {"title": "Title 1", "author": "Author 1", "category": "Science"},
     {"title": "Title 2", "author": "Author 2", "category": "Science"},
@@ -28,23 +28,25 @@ async def get_one_book(book_title: str):
     return {"error": "book not found"}
 
 # * Query parameters
-# @app.get('/books/')
-# async def get_some_books(category: str, author: str):
-#     books = []
-#     for book in BOOKS:
-#         if book['category'].casefold() == category.casefold() or book['author'].casefold() == author.casefold():
-#             books.append(book)
-    
-#     return books
-
 @app.get('/books/')
-async def get_some_books(author: str):
+async def get_some_books(category: str | None = None, author: str | None = None):
     books = []
     for book in BOOKS:
-        if book['author'].casefold() == author.casefold():
+        if category is not None and book['category'].casefold() == category.casefold():
+            books.append(book)
+        elif author is not None and book['author'].casefold() == author.casefold():
             books.append(book)
     
     return books
+
+# @app.get('/books/')
+# async def get_some_books(**kwargs: Dict):
+#     books = []
+#     for book in BOOKS:
+#         if book['author'].casefold() == kwargs['author'].casefold():
+#             books.append(book)
+    
+#     return books
 
 
 @app.post('/books')
