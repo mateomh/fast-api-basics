@@ -82,3 +82,10 @@ def update_book(book_req: BookRequest, book_id: int):
         if book_id == book.id:
             book = Book(**book_req.dict())
             break
+
+@app.delete('/books/{book_id}')
+def delete_book(book_id: int):
+    for i in range(len(BOOKS)):
+        if BOOKS[i].id == book_id:
+            BOOKS.pop(i)
+            break
