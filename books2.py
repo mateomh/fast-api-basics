@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Body
-from pydantic import BaseModel, Field, Optional
+from pydantic import BaseModel, Field
+from typing import Optional
 
 app = FastAPI()
 
@@ -59,3 +60,9 @@ def create_book(req_body: BookRequest):
     BOOKS.append(book)
 
     return book
+
+@app.get('/books/{book_id}')
+def get_one_book(book_id: int):
+    for book in BOOKS:
+        if book.id == book_id:
+            return book
