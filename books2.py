@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Body
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 app = FastAPI()
 
@@ -19,11 +19,13 @@ class Book:
         self.id = Book.auto_id
         Book.auto_id += 1
 
+
 class BookRequest(BaseModel):
-    title: str
-    author: str
-    description: str
-    rating: int
+    title: str = Field(min_length=3)
+    author: str = Field(min_length=3)
+    description: str = Field(max_length=100)
+    rating: int = Field(gt=0, lt=6)
+
 
 BOOKS = [
     Book('Title 1', 'Robbie', 'The first book', 5),
@@ -33,9 +35,11 @@ BOOKS = [
     Book('Title 5', 'Robbie', 'The fifth book', 1),
 ]
 
+
 @app.get('/books')
 def get_all_books():
     return BOOKS
+
 
 @app.post('/books')
 def create_book(req_body: BookRequest):
