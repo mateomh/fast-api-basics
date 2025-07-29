@@ -75,3 +75,10 @@ def filter_books_by_rating(rating: int):
             books.append(book)
     
     return books
+
+@app.put('/books/{book_id}')
+def update_book(book_req: BookRequest, book_id: int):
+    for book in BOOKS:
+        if book_id == book.id:
+            book = Book(**book_req.dict())
+            break
