@@ -1,0 +1,38 @@
+from fastapi import FastAPI, Body
+
+app = FastAPI()
+
+class Book:
+    auto_id: int = 1
+    id: int
+    title: str
+    author: str
+    description: str
+    rating: int
+
+    def __init__(self, title, author, description,rating):
+        self.title = title
+        self.author = author
+        self.description = description
+        self.rating = rating
+        self.id = Book.auto_id
+        Book.auto_id += 1
+
+BOOKS = [
+    Book('Title 1', 'Robbie', 'The first book', 5),
+    Book('Title 2', 'Daniel', 'The second book', 4),
+    Book('Title 3', 'Author 1', 'The third book', 3),
+    Book('Title 4', 'Author 2', 'The fouth book', 2),
+    Book('Title 5', 'Robbie', 'The fifth book', 1),
+]
+
+@app.get('/books')
+def get_all_books():
+    return BOOKS
+
+@app.post('/books')
+def create_book(req_body=Body()):
+    book = Book(**req_body)
+    BOOKS.append(book)
+
+    return book
