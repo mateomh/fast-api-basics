@@ -11,13 +11,15 @@ class Book:
     author: str
     description: str
     rating: int
+    published_year: int
 
-    def __init__(self, title, author, description,rating):
+    def __init__(self, title, author, description, rating, published_year):
         self.title = title
         self.author = author
         self.description = description
         self.rating = rating
         self.id = Book.auto_id
+        self.published_year = published_year
         Book.auto_id += 1
 
 
@@ -27,6 +29,7 @@ class BookRequest(BaseModel):
     author: str = Field(min_length=3)
     description: str = Field(max_length=100)
     rating: int = Field(gt=0, lt=6)
+    published_year: int
 
     model_config = {
         "json_schema_extra": {
@@ -41,11 +44,11 @@ class BookRequest(BaseModel):
 
 
 BOOKS = [
-    Book('Title 1', 'Robbie', 'The first book', 5),
-    Book('Title 2', 'Daniel', 'The second book', 4),
-    Book('Title 3', 'Author 1', 'The third book', 3),
-    Book('Title 4', 'Author 2', 'The fouth book', 2),
-    Book('Title 5', 'Robbie', 'The fifth book', 1),
+    Book('Title 1', 'Robbie', 'The first book', 5, 2001),
+    Book('Title 2', 'Daniel', 'The second book', 4, 2005),
+    Book('Title 3', 'Author 1', 'The third book', 3, 1984),
+    Book('Title 4', 'Author 2', 'The fouth book', 2, 1900),
+    Book('Title 5', 'Robbie', 'The fifth book', 1, 2022),
 ]
 
 
@@ -68,10 +71,12 @@ def get_one_book(book_id: int):
             return book
         
 @app.get('/books/')
-def filter_books_by_rating(rating: int):
+def filter_books_by_rating(rating: Optional[int] = None, published_year: Optional[int]=None):
     books = []
     for book in BOOKS:
-        if rating == book.rating:
+        if rating is not None and rating == book.rating:
+            books.append(book)
+        elif published_year is not None and published_year == book.published_year:
             books.append(book)
     
     return books
