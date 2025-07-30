@@ -1,5 +1,6 @@
-from fastapi import FastAPI, Path, Query
+from fastapi import FastAPI, Path, Query, HTTPException
 from pydantic import BaseModel, Field
+from starlette import status
 from typing import Optional
 
 app = FastAPI()
@@ -52,25 +53,27 @@ BOOKS = [
 ]
 
 
-@app.get('/books')
+@app.get('/books', status_code=status.HTTP_200_OK)
 def get_all_books():
     return BOOKS
 
 
-@app.post('/books')
+@app.post('/books', status_code=status.HTTP_201_CREATED)
 def create_book(req_body: BookRequest):
     book = Book(**req_body.dict())
     BOOKS.append(book)
 
     return book
 
-@app.get('/books/{book_id}')
+@app.get('/books/{book_id}', status_code=status.HTTP_200_OK)
 def get_one_book(book_id: int = Path(gt=0)):
     for book in BOOKS:
         if book.id == book_id:
             return book
+    
+    raise HTTPException(status_code=404, detail='Item not found')
         
-@app.get('/books/')
+@app.get('/books/', status_code=status.HTTP_200_OK)
 def filter_books_by_rating(rating: Optional[int] = Query(None, gt=0, lt=6), published_year: Optional[int]= Query(None, gt=1900, lt=2031)):
     books = []
     for book in BOOKS:
@@ -81,16 +84,28 @@ def filter_books_by_rating(rating: Optional[int] = Query(None, gt=0, lt=6), publ
     
     return books
 
-@app.put('/books/{book_id}')
+@app.put('/books/{book_id}', status_code=status.HTTP_200_OK)
 def update_book(book_req: BookRequest, book_id: int = Path(gt=0)):
+    book_changed = False
+
     for book in BOOKS:
         if book_id == book.id:
             book = Book(**book_req.dict())
+            book_changed = True
             break
 
-@app.delete('/books/{book_id}')
+    if not book_changed:
+        raise HTTPException(status_code=404, detail='Item not found')
+
+@app.delete('/books/{book_id}', status_code=status.HTTP_204_NO_CONTENT)
 def delete_book(book_id: int = Path(gt=0)):
+    book_changed = False
+
     for i in range(len(BOOKS)):
         if BOOKS[i].id == book_id:
             BOOKS.pop(i)
+            book_changed = True
             break
+
+    if not book_changed:
+        raise HTTPException(status_code=404, detail='Item not found')
