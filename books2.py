@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Body
+from fastapi import FastAPI, Path
 from pydantic import BaseModel, Field
 from typing import Optional
 
@@ -65,7 +65,7 @@ def create_book(req_body: BookRequest):
     return book
 
 @app.get('/books/{book_id}')
-def get_one_book(book_id: int):
+def get_one_book(book_id: int = Path(gt=0)):
     for book in BOOKS:
         if book.id == book_id:
             return book
@@ -82,14 +82,14 @@ def filter_books_by_rating(rating: Optional[int] = None, published_year: Optiona
     return books
 
 @app.put('/books/{book_id}')
-def update_book(book_req: BookRequest, book_id: int):
+def update_book(book_req: BookRequest, book_id: int = Path(gt=0)):
     for book in BOOKS:
         if book_id == book.id:
             book = Book(**book_req.dict())
             break
 
 @app.delete('/books/{book_id}')
-def delete_book(book_id: int):
+def delete_book(book_id: int = Path(gt=0)):
     for i in range(len(BOOKS)):
         if BOOKS[i].id == book_id:
             BOOKS.pop(i)
