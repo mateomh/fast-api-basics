@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Path
+from fastapi import FastAPI, Path, Query
 from pydantic import BaseModel, Field
 from typing import Optional
 
@@ -71,7 +71,7 @@ def get_one_book(book_id: int = Path(gt=0)):
             return book
         
 @app.get('/books/')
-def filter_books_by_rating(rating: Optional[int] = None, published_year: Optional[int]=None):
+def filter_books_by_rating(rating: Optional[int] = Query(None, gt=0, lt=6), published_year: Optional[int]= Query(None, gt=1900, lt=2031)):
     books = []
     for book in BOOKS:
         if rating is not None and rating == book.rating:
